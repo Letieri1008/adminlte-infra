@@ -4,19 +4,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { animarFade } from '../../../design/keyframes/fade.js';
 import { aplicarBotaoSalvar } from '../../../design/keyframes/button-save.js';
 import { iniciarLoadingBotao } from '../../../design/keyframes/loading-button.js';
 
 // Tempo (em milissegundos) entre o início do fade de um item e o do próximo.
 const INTERVALO_ENTRE_ITENS_MS = 80;
 
-// Item que começa invisível e aparece com o mesmo fade da tela de cadastro.
+// Tempo mínimo em que a tela "Verificando credenciais..." fica visível, para não piscar
+// quando o servidor responde muito rápido.
+const TEMPO_MINIMO_CARREGAMENTO_MS = 1500;
+
+// Item com fade de entrada feito em CSS (classe login-entrada). Não depende do JavaScript:
+// o servidor já entrega a tela visível, sem risco de formulário invisível se a hidratação atrasar.
 function ComFade({ indice, className, children }) {
-  const ref = useRef(null);
-  useEffect(() => animarFade(ref.current, indice * INTERVALO_ENTRE_ITENS_MS), [indice]);
+  const classes = className ? `login-entrada ${className}` : 'login-entrada';
   return (
-    <div ref={ref} className={className} style={{ opacity: 0 }}>
+    <div className={classes} style={{ animationDelay: `${indice * INTERVALO_ENTRE_ITENS_MS}ms` }}>
       {children}
     </div>
   );
@@ -44,6 +47,7 @@ export default function FormularioLogin({ proxima }) {
     setErro(null);
     setEnviando(true);
 
+    const inicio = Date.now();
     try {
       const resposta = await fetch('/api/auth/login', {
         method: 'POST',
@@ -51,6 +55,11 @@ export default function FormularioLogin({ proxima }) {
         body: JSON.stringify({ login: login.trim(), senha })
       });
       const dados = await resposta.json().catch(() => null);
+
+      const decorrido = Date.now() - inicio;
+      if (decorrido < TEMPO_MINIMO_CARREGAMENTO_MS) {
+        await new Promise((resolver) => setTimeout(resolver, TEMPO_MINIMO_CARREGAMENTO_MS - decorrido));
+      }
 
       if (!resposta.ok) {
         setErro(dados?.erro ?? 'Não foi possível entrar. Tente novamente.');
@@ -73,6 +82,16 @@ export default function FormularioLogin({ proxima }) {
 
   return (
     <form onSubmit={entrar} noValidate>
+      {enviando && (
+        <div className="login-carregando" role="status" aria-live="polite">
+          <div className="login-carregando-cartao">
+            <span className="spinner-border text-primary" aria-hidden="true" />
+            <p className="mb-0 mt-3 fw-semibold">Verificando credenciais...</p>
+            <p className="mb-0 small text-muted">Consultando o Active Directory</p>
+          </div>
+        </div>
+      )}
+
       <ComFade indice={0}>
         <p className="login-box-msg">Entre com seu usuário e senha de rede</p>
         {/* mensagem pequena de aviso de restrição de acesso, logo abaixo do título */}

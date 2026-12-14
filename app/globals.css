@@ -19,6 +19,73 @@
   margin: 0;
 }
 
+/* Painel do menu de usuário: entra deslizando de cima com leve fade, como o popover de referência.
+   Usa só transform e opacity (sem layout). A saída é a animação de fechamento do Bootstrap. */
+.app-header .menu-usuario-epe > .dropdown-menu {
+  transform-origin: top right;
+  animation: menu-usuario-entrada 0.22s ease-out both;
+  /* Ancora o painel pela borda direita do botão, e não pela posição padrão do Bootstrap,
+     que empurra o painel para fora da tela. */
+  right: 0;
+  left: auto;
+  margin-right: 0;
+}
+
+@keyframes menu-usuario-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Itens do painel aparecem um após o outro, com atraso pequeno. */
+.app-header .menu-usuario-epe > .dropdown-menu > li {
+  animation: menu-usuario-item 0.25s ease-out both;
+}
+
+.app-header .menu-usuario-epe > .dropdown-menu > li:nth-child(2) { animation-delay: 0.05s; }
+.app-header .menu-usuario-epe > .dropdown-menu > li:nth-child(3) { animation-delay: 0.1s; }
+
+@keyframes menu-usuario-item {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dados da sessão no painel do usuário: rótulo pequeno e valor abaixo. */
+.app-header .menu-usuario-epe .menu-usuario-dados {
+  font-size: 0.9rem;
+}
+
+.app-header .menu-usuario-epe .menu-usuario-dados dt {
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.app-header .menu-usuario-epe .menu-usuario-dados dd {
+  margin-bottom: 0.5rem;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header .menu-usuario-epe > .dropdown-menu,
+  .app-header .menu-usuario-epe > .dropdown-menu > li {
+    animation: none;
+  }
+}
+
 /* Oculta o botão "Search ⌘K" do topo; o DashboardLayout não tem opção para removê-lo. */
 .app-header .nav-item:has(> button[title^='Search']) {
   display: none !important;
@@ -116,6 +183,82 @@
   margin: 0;
   padding: 0 20px 0;
   text-align: center;
+}
+
+/* Entrada dos itens do formulário: fade e leve subida, com atraso por item (via animationDelay). */
+.login-entrada {
+  animation: login-entrada 400ms ease-out both;
+}
+
+@keyframes login-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Campos: destaque ao passar o mouse e ao focar. */
+.login-box .input-group .form-control,
+.login-box .input-group .input-group-text {
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.login-box .input-group:hover .form-control,
+.login-box .input-group:hover .input-group-text {
+  border-color: #86b7fe;
+}
+
+.login-box .input-group:focus-within {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  border-radius: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-entrada {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Sobreposição enquanto o login é verificado no AD. Cobre a tela e bloqueia cliques. */
+.login-carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(16, 38, 63, 0.35);
+  backdrop-filter: blur(2px);
+  animation: login-carregando-entrada 0.2s ease-out;
+}
+
+.login-carregando-cartao {
+  min-width: 260px;
+  padding: 1.5rem 2rem;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+@keyframes login-carregando-entrada {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-carregando {
+    animation: none;
+  }
 }
 
 /* Último item do menu ("Sair"): separado dos demais por uma linha. */

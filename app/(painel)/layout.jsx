@@ -11,7 +11,7 @@ export default async function PainelLayout({ children }) {
   return (
     <>
       <SidebarAnimacao />
-      {/* logo: imagem em public/logo-epe.png (copiada de img/).
+      {/* logo: imagem em public/logo-epe.png.
           sidebarClass: troca o fundo padrão da sidebar pela cor definida em globals.css (.sidebar-epe). */}
       <DashboardLayout
         menuItems={sidebarItems}
@@ -25,6 +25,7 @@ export default async function PainelLayout({ children }) {
           </span>
         }
         sidebarClass="sidebar-epe shadow"
+        footer={<span className="d-block">Modificado por: Matheus Letieri</span>}
       >
         {children}
       </DashboardLayout>

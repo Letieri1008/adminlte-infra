@@ -1,25 +1,44 @@
-// "use client" é necessário porque o menu usa o dropdown do Bootstrap (data-bs-toggle).
+// "use client" é necessário porque o menu abre ao passar o mouse e mantém esse estado.
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { encerrarSessao } from './encerrar-sessao.js';
 
-// Menu do usuário no topo, no mesmo modelo do AdminLTE (cabeçalho, corpo e rodapé),
-// adaptado ao painel e sem foto de perfil. Mostra o usuário que entrou pelo login.
-// O menu padrão do AdminLTE é ocultado em globals.css, porque não permite trocar o conteúdo.
+// Menu do usuário no topo. Abre ao passar o mouse (e também ao clicar, para toque).
+// Mostra só os dados da sessão vindos do Active Directory; não há atalhos de navegação aqui.
+// O dropdown do Bootstrap não é usado (sem data-bs-toggle), para o estado ficar nesta tela.
 export default function MenuUsuario({ usuario }) {
+  const [aberto, setAberto] = useState(false);
+  const referencia = useRef(null);
+
+  // Toque em tela sensível: fecha ao tocar fora do menu (com o mouse, o fechamento é pelo mouseleave).
+  useEffect(() => {
+    if (!aberto) return undefined;
+    function fecharFora(evento) {
+      if (!referencia.current?.contains(evento.target)) setAberto(false);
+    }
+    document.addEventListener('pointerdown', fecharFora);
+    return () => document.removeEventListener('pointerdown', fecharFora);
+  }, [aberto]);
+
   return (
-    <li className="nav-item dropdown user-menu menu-usuario-epe">
+    <li
+      ref={referencia}
+      className={`nav-item dropdown user-menu menu-usuario-epe${aberto ? ' show' : ''}`}
+      onMouseEnter={() => setAberto(true)}
+      onMouseLeave={() => setAberto(false)}
+    >
       <button
         type="button"
         className="nav-link dropdown-toggle d-flex align-items-center"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
+        aria-expanded={aberto}
+        onClick={() => setAberto(true)}
       >
         <i className="bi bi-person d-md-none" aria-hidden="true" />
         <span className="d-none d-md-inline">{usuario.nome}</span>
       </button>
 
-      <ul className="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+      <ul className={`dropdown-menu dropdown-menu-lg dropdown-menu-end${aberto ? ' show' : ''}`}>
         {/* Cabeçalho: nome, login e departamento vindos do Active Directory */}
         <li className="user-header text-bg-primary">
           <p>
@@ -31,16 +50,18 @@ export default function MenuUsuario({ usuario }) {
           </p>
         </li>
 
-        {/* Corpo: atalhos para as telas do painel */}
+        {/* Dados da sessão: credenciais e informações do usuário autenticado */}
         <li className="user-body">
-          <div className="row">
-            <div className="col-6 text-center">
-              <a href="/cadastro-usuarios">Cadastro</a>
-            </div>
-            <div className="col-6 text-center">
-              <a href="/list-usuarios">Lista de Usuários</a>
-            </div>
-          </div>
+          <dl className="menu-usuario-dados mb-0">
+            <dt>Usuário (login)</dt>
+            <dd>{usuario.login}</dd>
+            <dt>Nome</dt>
+            <dd>{usuario.nome}</dd>
+            <dt>Departamento</dt>
+            <dd>{usuario.departamento || 'Não informado'}</dd>
+            <dt>Acesso</dt>
+            <dd>Autorizado (grupo !INFRA ou exceção)</dd>
+          </dl>
         </li>
 
         <li className="user-footer">
