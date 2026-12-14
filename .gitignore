@@ -1,0 +1,84 @@
+node_modules/
+.next/
+out/
+dist/
+next-env.d.ts
+
+# Arquivos de configuração com valores reais; apenas o modelo é versionado.
+.env*
+!.env.example
+
+# Banco local de testes e seus dados de exemplo (contêm dados reais de colaboradores).
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Dados internos da empresa: logs de execução, solicitações JSON reais e o login de teste.
+# Esses arquivos contêm nomes, CPF, e-mails, matrículas e caminhos de rede.
+log/
+json_convert/
+*.log
+*.mp4
+
+# Arquivos de sistema do Windows.
+Thumbs.db
+desktop.ini
+
+# Scripts e executáveis do PowerShell: contêm regras e caminhos internos da empresa.
+*.ps1
+*.psm1
+*.psd1
+*.ps1xml
+*.bat
+*.cmd
+*.exe
+scripts/ 
+
+# terminal local de testes e seus dados de exemplo (contêm dados reais de colaboradores).
+new-EPE
+
+# Proteção adicional para segredos, certificados e dados corporativos
+.env
+*.local
+*.secret
+*.secrets
+*.credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+secrets/
+credentials/
+certs/
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.sql
+logs/
+*.trace
+*.csv
+*.xlsx
+*.xls
+*.jsonl
+exports/
+uploads/
+*.tmp
+*.temp
+*.swp
+*.swo
+coverage/
+.nyc_output/
+reports/
+doc/A fazer.docx
+README.md.bak*
+doc/README.md
+doc/diagrama-fluxo-dados.*
+img/New-EpeAdUser-tela.jpg

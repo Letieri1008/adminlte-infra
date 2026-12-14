@@ -1,0 +1,164 @@
+/* Oculta o menu de usuário padrão do AdminLTE (com foto e itens de demonstração).
+   O menu do painel (menu-usuario.jsx) usa a mesma classe e continua visível. */
+.app-header .user-menu:not(.menu-usuario-epe) {
+  display: none !important;
+}
+
+/* O menu do painel vai para o fim da barra, depois da tela cheia e do modo de cor. */
+.app-header .menu-usuario-epe {
+  order: 99;
+}
+
+/* Sem foto, o cabeçalho não precisa da altura mínima reservada para a imagem. */
+.app-header .menu-usuario-epe > .dropdown-menu > li.user-header {
+  min-height: 0;
+  padding: 1.25rem 1rem;
+}
+
+.app-header .menu-usuario-epe > .dropdown-menu > li.user-header > p {
+  margin: 0;
+}
+
+/* Oculta o botão "Search ⌘K" do topo; o DashboardLayout não tem opção para removê-lo. */
+.app-header .nav-item:has(> button[title^='Search']) {
+  display: none !important;
+}
+
+/* Modal de exclusão: durante o processamento não há como fechar pelo X do cabeçalho. */
+#modal-exclusao[data-processando='true'] .btn-close {
+  display: none;
+}
+
+/* Cabeçalho da tabela de usuários: fica visível ao rolar a lista. */
+.tabela-usuarios thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--bs-body-bg);
+  box-shadow: inset 0 -1px 0 var(--bs-border-color);
+}
+
+/* Cabeçalho da lista de usuários: os controles à direita seguem o recuo do cartão
+   (o AdminLTE aplica uma margem negativa pensada para botões pequenos).
+   O ::after de clearfix do AdminLTE viraria um terceiro item do flex e empurraria
+   os controles para o centro, por isso é desligado. */
+.cabecalho-lista > .card-tools {
+  margin-right: 0;
+}
+
+/* Cabeçalho mais baixo (o padrão do AdminLTE usa 1rem de espaço em cima e embaixo). */
+.cabecalho-lista {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.cabecalho-lista::after {
+  display: none;
+}
+
+/* Os controles têm altura própria; a margem negativa pensada para float desalinharia. */
+.cabecalho-lista > .card-tools .input-group {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   SIDEBAR COM LOGO EPE
+   Fundo azul-marinho para destacar as letras brancas e os arcos dourados do logo.
+   --------------------------------------------------------------------- */
+.sidebar-epe {
+  background-color: #10263f;
+}
+
+/* ---------------------------------------------------------------------
+   TELA DE LOGIN
+   Logo da EPE sobre o azul-marinho da sidebar (o logo tem letras brancas).
+   --------------------------------------------------------------------- */
+.login-page {
+  background-color: #eef1f5 !important;
+}
+
+.login-logo-epe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: #10263f;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.login-logo-epe img {
+  height: 72px;
+  width: auto;
+}
+
+/* Une o bloco do logo ao cartão do formulário. */
+.login-box .login-logo {
+  margin-bottom: 0;
+}
+
+.login-box .login-logo a {
+  display: block;
+  text-decoration: none;
+}
+
+.login-box > .card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.login-box-msg {
+  margin: 0;
+  padding: 0 20px 0;
+  text-align: center;
+}
+
+/* Último item do menu ("Sair"): separado dos demais por uma linha. */
+.sidebar-epe .sidebar-menu > .nav-item:last-child {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Área do logo: mesmo fundo da sidebar, sem linha divisória e com altura livre
+   para caber o logo maior e o texto abaixo dele. */
+.sidebar-epe .sidebar-brand {
+  height: auto;
+  padding: 1rem 0.5rem 0.75rem;
+  border-bottom: 0;
+}
+
+/* O AdminLTE cria um espaço vazio para ícone antes do logo; não é usado aqui. */
+.sidebar-epe .sidebar-brand .brand-image:empty {
+  display: none;
+}
+
+/* Empilha o logo e o texto, centralizados. */
+.logo-epe-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Tamanho do logo. */
+.logo-epe {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+
+/* Texto abaixo do logo. */
+.logo-epe-texto {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  /* Centraliza também a segunda linha ("Active Directory"). */
+  text-align: center;
+}

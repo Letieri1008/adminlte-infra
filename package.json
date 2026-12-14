@@ -1,0 +1,25 @@
+{
+  "name": "adminlte-react-interface",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "set WATCHPACK_POLLING=1000&& next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "banco:criar": "node scripts/criar-banco-teste.mjs",
+    "banco:testar": "node --test scripts/banco-teste.test.mjs",
+    "cadastro:testar": "node scripts/cadastro-teste.mjs"
+  },
+  "dependencies": {
+    "@adminlte/react": "^0.7.1",
+    "@opensearch-project/opensearch": "^3.10.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "ldapts": "^9.3.6",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  }
+}
