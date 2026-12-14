@@ -2,7 +2,13 @@
 
 <div align="center">
 
-<img src="public/logo-epe.png" alt="EPE" width="180" />
+<table>
+  <tr>
+    <td bgcolor="#102a43" align="center">
+      <img src="public/logo-epe.png" alt="EPE" width="260" />
+    </td>
+  </tr>
+</table>
 
 ### Empresa de Pesquisa Energética — EPE
 
