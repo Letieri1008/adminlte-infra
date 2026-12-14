@@ -2,6 +2,16 @@
 
 <div align="center">
 
+<img src="public/logo-epe.png" alt="EPE" width="180" />
+
+### Empresa de Pesquisa Energética — EPE
+
+**Projeto institucional da EPE para apoio à administração da infraestrutura de usuários.**
+
+</div>
+
+<div align="center">
+
 ![AdminLTE Infra](https://img.shields.io/badge/AdminLTE%20Infra-gest%C3%A3o%20de%20usu%C3%A1rios-0d6efd?style=for-the-badge&logo=react&logoColor=white)
 
 **Painel web para autenticação no Active Directory e gestão do ciclo de usuários da infraestrutura.**
@@ -17,6 +27,10 @@
 </div>
 
 ## Escopo inicial
+
+## Instituição responsável
+
+Este repositório pertence ao contexto institucional da **Empresa de Pesquisa Energética (EPE)** e reúne a base técnica do painel AdminLTE Infra. O sistema foi concebido para apoiar processos internos de identidade, cadastro e administração de usuários, respeitando as políticas de segurança, acesso e publicação da EPE.
 
 O projeto entrega a base de um painel interno para apoiar a administração de usuários:
 
