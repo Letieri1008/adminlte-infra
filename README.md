@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="public/logo-epe-github.svg" alt="EPE — Empresa de Pesquisa Energética" width="360" />
+<img src="public/logo-epe-github.png" alt="EPE — Empresa de Pesquisa Energética" width="360" />
 
 ### Empresa de Pesquisa Energética — EPE
 
