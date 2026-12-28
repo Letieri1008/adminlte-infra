@@ -1,4 +1,5 @@
 const nextConfig = {
+  output: process.env.BUILD_STANDALONE === '1' ? 'standalone' : undefined,
   devIndicators: false,
 
   // Nenhuma página nem resposta da API pode ficar guardada no cache do navegador:
