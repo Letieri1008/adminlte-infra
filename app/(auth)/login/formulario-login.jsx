@@ -92,11 +92,6 @@ export default function FormularioLogin({ proxima }) {
         </div>
       )}
 
-      <ComFade indice={0}>
-        <h2>Acessar o painel</h2>
-        <p>Use suas credenciais de rede da EPE.</p>
-      </ComFade>
-
       {erro && (
         <div className="alert alert-danger py-2" role="alert">
           <i className="bi bi-exclamation-triangle me-2" aria-hidden="true" />
@@ -105,7 +100,7 @@ export default function FormularioLogin({ proxima }) {
       )}
 
       <label htmlFor="login">Usuário</label>
-      <ComFade indice={1} className="input-group mb-3">
+      <ComFade indice={0} className="input-group mb-3">
         <input
           id="login" ref={loginRef}
           type="text"
@@ -127,7 +122,7 @@ export default function FormularioLogin({ proxima }) {
       </ComFade>
 
       <label htmlFor="senha">Senha</label>
-      <ComFade indice={2} className="input-group mb-3">
+      <ComFade indice={1} className="input-group mb-3">
         <input
           id="senha" ref={senhaRef}
           type={mostrarSenha ? 'text' : 'password'}
@@ -152,7 +147,7 @@ export default function FormularioLogin({ proxima }) {
         </button>
       </ComFade>
 
-      <ComFade indice={3}>
+      <ComFade indice={2}>
         <div className="d-grid">
           <button
             ref={botaoRef}
@@ -169,7 +164,6 @@ export default function FormularioLogin({ proxima }) {
           </button>
         </div>
       </ComFade>
-    <div className="restrito"><i className="bi bi-lock" /> Acesso restrito a usuários autorizados</div>
     </form>
   );
 }

@@ -54,43 +54,31 @@ body {
 :is(.portal,.acesso) :is(button,a):focus-visible { outline: 3px solid var(--azul); outline-offset: 2px }
 .acesso { display: grid; place-items: center; width: 100%; padding: 24px }
 .acesso-painel {
-  width: min(900px,100%);
-  display: grid;
-  grid-template-columns: 46% 54%;
+  width: min(408px, 100%);
   background: white;
-  box-shadow: 0 12px 48px #26354418;
   border-radius: 8px;
   overflow: hidden;
+  box-shadow: 0 8px 32px #26354414;
 }
-.identidade {
-  background: radial-gradient(ellipse at center,#304d70,transparent 78%),var(--lateral);
-  padding: 44px;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 36px;
+.logo-acesso {
+  display: grid;
+  place-items: center;
+  background: var(--lateral);
+  padding: 22px;
 }
-.identidade img { width: 106px }
-.identidade small, .lateral small {
+.logo-acesso img { width: 108px; height: auto }
+.lateral small {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: #b6cff7;
 }
-.identidade h1 { font-size: 30px; letter-spacing: -1px; margin: 6px 0 0 }
-.rede { position: relative; display: grid; place-items: center }
-.rede svg { width: 100% }
-.rede i { position: absolute; font-size: 32px }
-.credenciais { padding: 60px clamp(28px,5vw,64px); align-self: center; color: #262626 }
-.credenciais h2 { font-size: 24px; font-weight: 600; letter-spacing: -.7px }
-.credenciais p { color: #647080; margin-bottom: 28px }
+.credenciais { padding: 32px; color: #262626 }
 .credenciais label { font-weight: 500; margin-bottom: 6px }
 .acesso .input-group > * { min-height: 44px; background: white }
 .acesso .input-group-text { color: #647080; border-left: none }
 .acesso .btn-primary { width: 100%; height: 44px; margin-top: 8px }
-.restrito { margin-top: 24px; text-align: center; color: #647080; font-size: 12px }
 
 .portal { --largura: 264px; --recuo: 24px }
 .lateral {
@@ -206,14 +194,8 @@ body:has(.lateral[open]) { overflow: hidden }
   .area { margin: 0 }
 }
 @media (max-width:767px) {
-  .indicadores, .acesso-painel { grid-template-columns: 1fr }
-  .identidade { flex-direction: row; gap: 12px; align-items: center; padding: 24px }
-  .identidade img { width: 64px }
-  .identidade h1 { font-size: 18px }
-  .identidade small { font-size: 9px }
-  .rede { display: none }
+  .indicadores { grid-template-columns: 1fr }
   .credenciais { padding: 32px 24px }
-  .acesso-painel { max-width: 460px }
   .portal .card > :is(.card-header,.card-body,.card-footer) { padding: 16px }
   .portal .card-tools { width: 100% }
 }
