@@ -219,6 +219,19 @@ export default function TabelaUsuarios() {
 
   return (
     <>
+    <section className="indicadores" aria-label="Resumo da lista completa">
+      {[
+        ['Usuários', usuarios.length, 'people'],
+        ['Ativos', usuarios.filter(u => u.status === 'Ativo').length, 'person-check'],
+        ['Inativos', usuarios.filter(u => u.status === 'Inativo').length, 'person-dash'],
+        ['Cargos', cargos.length, 'briefcase']
+      ].map(([nome, valor, icone]) => (
+        <div className="kpi" key={nome}>
+          <div>{nome}<strong>{carregando || erro ? '—' : valor.toLocaleString('pt-BR')}</strong></div>
+          <i className={'bi bi-' + icone} aria-hidden="true" />
+        </div>
+      ))}
+    </section>
     <Card
       title={`Usuários (${usuariosFiltrados.length})`}
       tools={ferramentas}
@@ -228,7 +241,7 @@ export default function TabelaUsuarios() {
       footerClass="py-2"
     >
       <div className="table-responsive tabela-usuarios" style={{ maxHeight: '65vh', overflowY: 'auto' }}>
-        <table className="table table-sm table-striped table-hover align-middle text-nowrap mb-0">
+        <table className="table table-sm table-hover align-middle text-nowrap mb-0">
           <thead>
             <tr>
               {COLUNAS.map((coluna) => (

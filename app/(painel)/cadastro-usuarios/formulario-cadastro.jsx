@@ -285,9 +285,9 @@ export default function FormularioCadastro() {
   );
 
   return (
-    <Card title="Preencha os dados nos campos abaixo para realizar o cadastro" footer={botoes}>
+    <Card title="Dados do usuário" footer={botoes}>
       {/* subtítulo opcional abaixo do título do card */}
-      <p className="text-muted mb-4">Observação: Os campos marcados com * são obrigatórios.</p>
+      <p className="text-muted mb-4">Os campos com * são obrigatórios.</p>
       {/* onReset também apaga a mensagem de status ao limpar */}
       <form id={FORM_ID} onSubmit={salvarCadastro} onReset={() => setStatus(null)}>
         {/* fieldset desabilita todos os campos de uma vez durante o envio;

@@ -1,17 +1,19 @@
 import '@adminlte/react/css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import '@fontsource-variable/inter/index.css';
 import './globals.css';
+import './portal.css';
 import BootstrapBundle from './bootstrap-bundle.jsx';
 import SemArmazenamentoLocal from './sem-armazenamento-local.jsx';
 
 export const metadata = {
-  title: 'AdminLTE -EPE ',
+  title: 'Active Directory | EPE',
   description: 'Cadastro Active Directory'
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body>
         <SemArmazenamentoLocal />
         <BootstrapBundle />

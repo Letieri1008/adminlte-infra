@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@adminlte/react": "^0.7.1",
+    "@fontsource-variable/inter": "^6.0.1",
     "@opensearch-project/opensearch": "^3.10.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",

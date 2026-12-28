@@ -86,10 +86,6 @@
   }
 }
 
-/* Oculta o botão "Search ⌘K" do topo; o DashboardLayout não tem opção para removê-lo. */
-.app-header .nav-item:has(> button[title^='Search']) {
-  display: none !important;
-}
 
 /* Modal de exclusão: durante o processamento não há como fechar pelo X do cabeçalho. */
 #modal-exclusao[data-processando='true'] .btn-close {
@@ -129,62 +125,6 @@
   margin-bottom: 0;
 }
 
-/* ---------------------------------------------------------------------
-   SIDEBAR COM LOGO EPE
-   Fundo azul-marinho para destacar as letras brancas e os arcos dourados do logo.
-   --------------------------------------------------------------------- */
-.sidebar-epe {
-  background-color: #10263f;
-}
-
-/* ---------------------------------------------------------------------
-   TELA DE LOGIN
-   Logo da EPE sobre o azul-marinho da sidebar (o logo tem letras brancas).
-   --------------------------------------------------------------------- */
-.login-page {
-  background-color: #eef1f5 !important;
-}
-
-.login-logo-epe {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1.25rem 1rem;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background-color: #10263f;
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-}
-
-.login-logo-epe img {
-  height: 72px;
-  width: auto;
-}
-
-/* Une o bloco do logo ao cartão do formulário. */
-.login-box .login-logo {
-  margin-bottom: 0;
-}
-
-.login-box .login-logo a {
-  display: block;
-  text-decoration: none;
-}
-
-.login-box > .card {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-.login-box-msg {
-  margin: 0;
-  padding: 0 20px 0;
-  text-align: center;
-}
-
 /* Entrada dos itens do formulário: fade e leve subida, com atraso por item (via animationDelay). */
 .login-entrada {
   animation: login-entrada 400ms ease-out both;
@@ -199,22 +139,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Campos: destaque ao passar o mouse e ao focar. */
-.login-box .input-group .form-control,
-.login-box .input-group .input-group-text {
-  transition: border-color 180ms ease-out, background-color 180ms ease-out;
-}
-
-.login-box .input-group:hover .form-control,
-.login-box .input-group:hover .input-group-text {
-  border-color: #86b7fe;
-}
-
-.login-box .input-group:focus-within {
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
-  border-radius: 0.375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -259,49 +183,4 @@
   .login-carregando {
     animation: none;
   }
-}
-
-/* Último item do menu ("Sair"): separado dos demais por uma linha. */
-.sidebar-epe .sidebar-menu > .nav-item:last-child {
-  margin-top: 0.75rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* Área do logo: mesmo fundo da sidebar, sem linha divisória e com altura livre
-   para caber o logo maior e o texto abaixo dele. */
-.sidebar-epe .sidebar-brand {
-  height: auto;
-  padding: 1rem 0.5rem 0.75rem;
-  border-bottom: 0;
-}
-
-/* O AdminLTE cria um espaço vazio para ícone antes do logo; não é usado aqui. */
-.sidebar-epe .sidebar-brand .brand-image:empty {
-  display: none;
-}
-
-/* Empilha o logo e o texto, centralizados. */
-.logo-epe-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-/* Tamanho do logo. */
-.logo-epe {
-  display: block;
-  height: 72px;
-  width: auto;
-}
-
-/* Texto abaixo do logo. */
-.logo-epe-texto {
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  /* Centraliza também a segunda linha ("Active Directory"). */
-  text-align: center;
 }

@@ -24,6 +24,7 @@ export default function MenuUsuario({ usuario }) {
   return (
     <li
       ref={referencia}
+      onKeyDown={e => { if (e.key === "Escape") setAberto(false); }}
       className={`nav-item dropdown user-menu menu-usuario-epe${aberto ? ' show' : ''}`}
       onMouseEnter={() => setAberto(true)}
       onMouseLeave={() => setAberto(false)}
@@ -31,10 +32,10 @@ export default function MenuUsuario({ usuario }) {
       <button
         type="button"
         className="nav-link dropdown-toggle d-flex align-items-center"
-        aria-expanded={aberto}
+        aria-label="Menu do usuário" aria-expanded={aberto}
         onClick={() => setAberto(true)}
       >
-        <i className="bi bi-person d-md-none" aria-hidden="true" />
+        <span className="avatar" aria-hidden="true">{(usuario.nome || usuario.login).split(" ").slice(0,2).map(parte => parte[0]).join("").toUpperCase()}</span>
         <span className="d-none d-md-inline">{usuario.nome}</span>
       </button>
 

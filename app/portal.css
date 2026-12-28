@@ -1,0 +1,226 @@
+body {
+  --bs-body-font-family: "Inter Variable", sans-serif;
+  --bs-body-font-size: 14px;
+  --bs-border-radius: 4px;
+  --azul: #4680ff;
+  --fundo: #f4f7fa;
+  --lateral: #263544;
+  --texto: #262626;
+  --suave: #647080;
+  --linha: #dbe0e5;
+  font: 400 14px/1.5 var(--bs-body-font-family);
+  margin: 0;
+}
+.portal[data-bs-theme=dark] {
+  --azul: #5a8eff;
+  --fundo: #212224;
+  --lateral: #1a1b1d;
+  --texto: #d3d5d9;
+  --suave: #aeb8c4;
+  --linha: #43454b;
+  --bs-body-bg: #2a2b2e;
+  --bs-body-color: var(--texto);
+}
+.portal, .acesso {
+  min-height: 100dvh;
+  color: var(--texto);
+  background: var(--fundo);
+  --bs-border-color: var(--linha);
+  --bs-primary-rgb: 70,128,255;
+  --bs-success-rgb: 44,168,127;
+  --bs-danger-rgb: 220,38,38;
+}
+:is(.portal,.acesso) .btn {
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+:is(.portal,.acesso) .btn-primary {
+  --bs-btn-bg: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: #346be0;
+  --bs-btn-disabled-bg: var(--azul);
+  --bs-btn-disabled-border-color: var(--azul);
+}
+:is(.portal,.acesso) :is(.form-control,.form-select,.input-group-text) {
+  min-height: 36px;
+  font-size: 14px;
+  border-color: var(--linha);
+}
+:is(.portal,.acesso) :is(.form-control,.form-select):focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgb(70 128 255 / 30%);
+}
+:is(.portal,.acesso) :is(button,a):focus-visible { outline: 3px solid var(--azul); outline-offset: 2px }
+.acesso { display: grid; place-items: center; width: 100%; padding: 24px }
+.acesso-painel {
+  width: min(900px,100%);
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: white;
+  box-shadow: 0 12px 48px #26354418;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.identidade {
+  background: radial-gradient(ellipse at center,#304d70,transparent 78%),var(--lateral);
+  padding: 44px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.identidade img { width: 106px }
+.identidade small, .lateral small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #b6cff7;
+}
+.identidade h1 { font-size: 30px; letter-spacing: -1px; margin: 6px 0 0 }
+.rede { position: relative; display: grid; place-items: center }
+.rede svg { width: 100% }
+.rede i { position: absolute; font-size: 32px }
+.credenciais { padding: 60px clamp(28px,5vw,64px); align-self: center; color: #262626 }
+.credenciais h2 { font-size: 24px; font-weight: 600; letter-spacing: -.7px }
+.credenciais p { color: #647080; margin-bottom: 28px }
+.credenciais label { font-weight: 500; margin-bottom: 6px }
+.acesso .input-group > * { min-height: 44px; background: white }
+.acesso .input-group-text { color: #647080; border-left: none }
+.acesso .btn-primary { width: 100%; height: 44px; margin-top: 8px }
+.restrito { margin-top: 24px; text-align: center; color: #647080; font-size: 12px }
+
+.portal { --largura: 264px; --recuo: 24px }
+.lateral {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--largura);
+  height: 100dvh;
+  max-height: none;
+  max-width: 90vw;
+  overflow: auto;
+  background: var(--lateral);
+  box-shadow: 1px 0 20px #263544;
+  color: white;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 40;
+  transition: width .3s ease-in-out;
+}
+.lateral::backdrop { background: #10263f66 }
+body:has(.lateral[open]) { overflow: hidden }
+.marca, .lateral a { display: flex; align-items: center; gap: 14px; white-space: nowrap }
+.marca { padding: 0 20px; height: 74px; border-bottom: 1px solid #ffffff14 }
+.marca img { width: 64px; max-height: 52px; object-fit: contain }
+.marca strong { font-weight: 500 }
+.marca button, .circulo { background: none; border: 0; color: inherit }
+.lateral small { display: block; padding: 28px 23px 10px; color: #e8edf7 }
+.lateral a {
+  padding: 10px 20px;
+  min-height: 44px;
+  border-inline-start: 3px solid transparent;
+  text-decoration: none;
+  color: #a9b7d0;
+  transition: background .08s, color .08s;
+}
+.lateral a i { font-size: 18px; line-height: 1 }
+.lateral a:hover, .lateral a[aria-current] {
+  border-color: var(--azul);
+  color: white;
+  background: rgb(0 0 0 / 10%);
+  font-weight: 500;
+}
+.lateral a:last-child { margin-top: 18px; border-top: 1px solid #ffffff14 }
+.area { margin-left: var(--largura); transition: margin .3s ease-in-out }
+.portal .topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--recuo);
+  position: sticky;
+  top: 0;
+  height: 74px;
+  z-index: 30;
+  border: none;
+  background: color-mix(in oklab,var(--fundo) 70%,transparent);
+  backdrop-filter: blur(7px);
+}
+.circulo, .avatar { display: grid; place-items: center; border-radius: 50% }
+.circulo { width: 44px; height: 44px; font-size: 20px; color: var(--suave) }
+.circulo:first-child { font-size: 24px }
+.circulo:hover { color: var(--texto); background: #80808018 }
+.avatar { width: 36px; height: 36px; color: white; background: linear-gradient(135deg,#689cff,var(--azul)); font: 700 12px var(--bs-body-font-family) }
+.topo .menu-usuario-epe > button { gap: 8px; color: var(--texto); padding: 0 }
+.topo .navbar-nav .dropdown-menu { position: absolute; max-width: calc(100vw - 32px); width: 300px }
+.topo .menu-usuario-epe .user-header { height: auto; overflow-wrap: anywhere }
+.topo .user-header small { display: block }
+.topo .menu-usuario-epe .menu-usuario-dados dt { color: var(--suave) }
+.portal main { padding: var(--recuo) }
+.portal h1 { font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: 8px }
+.caminho { color: var(--suave); line-height: 20px; margin-bottom: 24px }
+.caminho span { padding: 0 4px }
+.portal .card {
+  background: var(--bs-body-bg);
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 1px 3px #455a6408;
+  color: var(--texto);
+}
+.portal .card > :is(.card-header,.card-body,.card-footer) { background: transparent; padding: 25px; border-color: var(--linha) }
+.portal .card-title { font-size: 14px; font-weight: 600; letter-spacing: -.35px; margin: 0 }
+.portal .card-header, .portal .card-tools > div, .portal .card-footer > div { flex-wrap: wrap; gap: 12px }
+.portal .card-tools { max-width: 100%; min-width: 0 }
+.portal .card-tools .input-group { flex: 1 1 180px }
+.portal .card-tools select { flex: 1 1 150px; max-width: 240px }
+.portal fieldset .row { margin-bottom: 16px !important }
+.portal .col-form-label { font-size: 14px; font-weight: 500 }
+.portal .table > :not(caption) > * > * { padding: 8px; color: var(--texto); line-height: 20px }
+.portal .table th { height: 40px; font-weight: 500 }
+.portal .badge { padding: 4px 9px; font-size: 12px; font-weight: 500 }
+.indicadores { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; margin-bottom: 24px }
+.kpi {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  background: var(--azul);
+  border-radius: 4px;
+}
+.kpi:nth-child(2) { background: #2ca87f }
+.kpi:nth-child(3) { background: #e58a00; color: #262626 }
+.kpi:nth-child(4) { background: #047fba }
+.kpi strong { display: block; font-size: 24px; font-weight: 300; margin-top: 8px }
+.kpi i { font-size: 26px; opacity: .8 }
+@media (min-width:1024px) {
+  .portal.compacto { --largura: 80px }
+  .compacto aside :is(strong,small,span) { display: none }
+  .compacto aside :is(.marca,a) { justify-content: center; padding-inline: 0 }
+  .compacto aside img { width: 48px }
+}
+@media (max-width:1023px) {
+  aside.lateral { display: none }
+  .area { margin: 0 }
+}
+@media (max-width:767px) {
+  .indicadores, .acesso-painel { grid-template-columns: 1fr }
+  .identidade { flex-direction: row; gap: 12px; align-items: center; padding: 24px }
+  .identidade img { width: 64px }
+  .identidade h1 { font-size: 18px }
+  .identidade small { font-size: 9px }
+  .rede { display: none }
+  .credenciais { padding: 32px 24px }
+  .acesso-painel { max-width: 460px }
+  .portal .card > :is(.card-header,.card-body,.card-footer) { padding: 16px }
+  .portal .card-tools { width: 100% }
+}
+@media (max-width:639px) {
+  .acesso { padding: 12px }
+  .portal { --recuo: 16px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .portal *, .acesso * { transition: none !important; animation-duration: .01ms !important }
+}

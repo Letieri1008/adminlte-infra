@@ -1,14 +1,11 @@
-import { AppContent } from '@adminlte/react';
 import FormularioCadastro from './formulario-cadastro.jsx';
 
 export const metadata = {
-  title: ' '
+  title: 'Cadastro de Usuário | EPE'
 };
 
 export default function CadastroUsuariosPage() {
   return (
-    <AppContent title=" ">
-      <FormularioCadastro />
-    </AppContent>
+    <FormularioCadastro />
   );
 }

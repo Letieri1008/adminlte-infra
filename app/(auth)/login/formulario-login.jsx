@@ -93,9 +93,8 @@ export default function FormularioLogin({ proxima }) {
       )}
 
       <ComFade indice={0}>
-        <p className="login-box-msg">Entre com seu usuário e senha de rede</p>
-        {/* mensagem pequena de aviso de restrição de acesso, logo abaixo do título */}
-        <p className="text-muted small text-center mb-3">Painel restrito ao grupo de acesso autorizado</p>
+        <h2>Acessar o painel</h2>
+        <p>Use suas credenciais de rede da EPE.</p>
       </ComFade>
 
       {erro && (
@@ -105,12 +104,13 @@ export default function FormularioLogin({ proxima }) {
         </div>
       )}
 
+      <label htmlFor="login">Usuário</label>
       <ComFade indice={1} className="input-group mb-3">
         <input
-          ref={loginRef}
+          id="login" ref={loginRef}
           type="text"
           className="form-control"
-          placeholder="Usuário (ex.: nome.sobrenome)"
+          placeholder="nome.sobrenome"
           aria-label="Usuário"
           autoComplete="off"
           autoCapitalize="none"
@@ -126,12 +126,13 @@ export default function FormularioLogin({ proxima }) {
         </span>
       </ComFade>
 
+      <label htmlFor="senha">Senha</label>
       <ComFade indice={2} className="input-group mb-3">
         <input
-          ref={senhaRef}
+          id="senha" ref={senhaRef}
           type={mostrarSenha ? 'text' : 'password'}
           className="form-control"
-          placeholder="Senha"
+          placeholder="Digite sua senha"
           aria-label="Senha"
           autoComplete="new-password"
           maxLength={256}
@@ -168,6 +169,7 @@ export default function FormularioLogin({ proxima }) {
           </button>
         </div>
       </ComFade>
+    <div className="restrito"><i className="bi bi-lock" /> Acesso restrito a usuários autorizados</div>
     </form>
   );
 }
